@@ -1,29 +1,75 @@
-# S26 port, not stable to use.
-ro.product.brand=samsung
-ro.product.device=qssi_64
-ro.product.manufacturer=samsung
-ro.product.model=SM-S948B
-ro.product.name=miracle
-ro.product.build.date=Wed Mar 10 18:51:17 KST 2026
-ro.product.build.date.utc=1753320709
-ro.product.build.fingerprint=samsung/miracle/qssi_64:15/AP3A.240905.015.A2/S948BXXS1AZC7:user/release-keys
-# idk this one so I grabbed it from a dumped firmware
-ro.product.build.id=AP3A.240905.015.A2
-#################################
-ro.product.build.tags=release-keys
-ro.product.build.type=user
-ro.product.build.version.incremental=S948BXXS1AZC7
-ro.system.build.version.sehi=3501
-ro.build.display.id=AP3A.240905.015.A2.S948BXXS1AZC7 | Floha+ 🌱
-ro.build.PDA=S948BXXS1AZC7
-# Custom props begin
-ro.build.version.oneui=80000
-ro.build.version.sep=160000
-ro.build.version.sem=3501
-# Disabled due to lagging, its a S26 port yk.
-#ro.sf.blurs_are_expensive=1
-dalvik.vm.systemuicompilerfilter=speed
-ro.surface_flinger.supports_background_blur=1
-persist.sys.sf.disable_blurs=0
-ro.gfx.angle.supported=true
+# ============================================================
+# Rapchick Engine — Samsung Galaxy S26 Ultra (SM-S948B) Spoof
+# Android 16 | One UI 8.5 | SukiSU Ultra
+# Author: Ozyern (@reimagine)
+# Authorized by Ozyern, used on Floha.
+# ============================================================
 
+# --- Core product ---
+ro.product.brand=samsung
+ro.product.manufacturer=samsung
+ro.product.name=SM-S948B
+ro.product.device=e3q
+ro.product.model=SM-S948B
+ro.product.marketname=Galaxy S26 Ultra
+
+# --- System partition ---
+ro.product.system.brand=samsung
+ro.product.system.manufacturer=samsung
+ro.product.system.name=SM-S948B
+ro.product.system.device=e3q
+ro.product.system.model=SM-S948B
+
+# --- Vendor partition ---
+ro.product.vendor.brand=samsung
+ro.product.vendor.manufacturer=samsung
+ro.product.vendor.name=SM-S948B
+ro.product.vendor.device=e3q
+ro.product.vendor.model=SM-S948B
+
+# --- ODM partition ---
+ro.product.odm.brand=samsung
+ro.product.odm.manufacturer=samsung
+ro.product.odm.name=SM-S948B
+ro.product.odm.device=e3q
+ro.product.odm.model=SM-S948B
+
+# --- Product partition ---
+ro.product.product.brand=samsung
+ro.product.product.manufacturer=samsung
+ro.product.product.name=SM-S948B
+ro.product.product.device=e3q
+ro.product.product.model=SM-S948B
+
+# --- Attestation props (Play integrity) ---
+ro.product.brand_for_attestation=samsung
+ro.product.device_for_attestation=e3q
+ro.product.manufacturer_for_attestation=samsung
+ro.product.model_for_attestation=SM-S948B
+ro.product.name_for_attestation=SM-S948B
+
+# --- Build ---
+ro.build.product=e3q
+ro.build.brand=samsung
+ro.build.manufacturer=samsung
+ro.build.tags=release-keys
+ro.build.type=user
+
+# --- Android 16 / One UI 8.5 ---
+ro.build.version.release=16
+ro.build.version.sdk=36
+ro.build.version.security_patch=2026-03-01
+ro.build.characteristics=phone
+
+# --- Fingerprints ---
+ro.build.fingerprint=samsung/SM-S948BXXU1AXC1/e3q:16/AP4A.260301.001/S948BXXU1AXC1:user/release-keys
+ro.system.build.fingerprint=samsung/SM-S948BXXU1AXC1/e3q:16/AP4A.260301.001/S948BXXU1AXC1:user/release-keys
+ro.vendor.build.fingerprint=samsung/SM-S948BXXU1AXC1/e3q:16/AP4A.260301.001/S948BXXU1AXC1:user/release-keys
+ro.product.build.fingerprint=samsung/SM-S948BXXU1AXC1/e3q:16/AP4A.260301.001/S948BXXU1AXC1:user/release-keys
+ro.odm.build.fingerprint=samsung/SM-S948BXXU1AXC1/e3q:16/AP4A.260301.001/S948BXXU1AXC1:user/release-keys
+
+# --- One UI ---
+ro.build.version.oneui=80500
+ro.vendor.build.version.oneui=80500
+ro.build.host=SWDD6710
+ro.system.build.type=user
