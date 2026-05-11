@@ -1,14 +1,23 @@
 #!/system/bin/sh
 
-ui_print "———————————————————————————————————————————————"
-ui_print "        Welcome to Floha Uninstaller!"
-ui_print "      Uninstallation will begin shortly."
-ui_print "————————————————————————————————————————————————"
-sleep 3
+ui_print "==============================================="
+ui_print "   Device: Samsung Galaxy A15"
+ui_print "   Source: samsung/SM-S948BXXU1AXC1/e3q:16/AP4A.260301.001/S948BXXU1AXC1:user/release-keys"
+ui_print "   Target: samsung/a15nsxx/a15:15/AP3A.240905.015.A2/A155FXXS7CYG4:user/release-keys"
+ui_print "   Android Version: 15/16"
+ui_print "   Process: Unnstallation"
+ui_print "==============================================="
+sleep 1
 
-# Restore all apps that we removed
+LOG () {
+  ui_print "  - $1"
+}
 
-restoreApps=(
+LOGI () {
+  ui_print "- $1"
+}
+
+restore=(
   com.samsung.android.fast \
   com.samsung.android.ipsgeofence \
   com.samsung.android.kidsinstaller \
@@ -69,19 +78,10 @@ restoreApps=(
   com.monotype.android.font.samsungone \
   flipboard.boxer.app \
 )
-
-cmd package install-existing "${restoreApps[@]}" 2>/dev/null
-ui_print " "
-ui_print "All apps have been restored. Now, we will proceed to restore the stock kernel."
-sleep 3 
-su -c "dd if=/sdcard/floha/backup/stock_kernel.img of=/dev/block/bootdevice/by-name/boot bs=4096"
-ui_print "Stock kernel restored successfully!"
-ui_print " "
-ui_print "To ensure a clean uninstallation, I will also remove the backup kernel image from your device."
-rm -f /sdcard/floha/backup/stock_kernel.img
-ui_print "Backup kernel image removed."
-ui_print " "
-ui_print "———————————————————————————————————————————————"
-ui_print "       Floha uninstallation completed!"
-ui_print "      Reboot your device to see magic."
-ui_print "————————————————————————————————————————————————"
+LOGI "Restoring apps"
+cmd package install-existing "${restore[@]}" 2>/dev/null
+LOG "Restored app $restore"
+ui_print ""
+LOGI "Uninstallation completed."
+LOG "Reboot your device."
+LOG "Credits to ozyern for properties of S26 Ultra."

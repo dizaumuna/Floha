@@ -1,23 +1,21 @@
 #!/system/bin/sh
 # This project is licensed under the GPL-3.0 License. For more details, see LICENSE file.
-# However, we will not include the full license text in this file, as it is already included in the LICENSE file.
 
-ui_print "———————————————————————————————————————————————"
-ui_print "            Welcome to Floha!"
-ui_print "      Installation will begin shortly."
-ui_print "————————————————————————————————————————————————"
-sleep 3
+ui_print "==============================================="
+ui_print "   Device: Samsung Galaxy A15"
+ui_print "   Source: samsung/SM-S948BXXU1AXC1/e3q:16/AP4A.260301.001/S948BXXU1AXC1:user/release-keys"
+ui_print "   Target: samsung/a15nsxx/a15:15/AP3A.240905.015.A2/A155FXXS7CYG4:user/release-keys"
+ui_print "   Android Version: 15/16"
+ui_print "   Process: Installation"
+ui_print "==============================================="
+sleep 1
 
-printinfo() {
-  ui_print "[Info] $1"
+LOG () {
+  ui_print "  - $1"
 }
 
-print() {
-  ui_print "[/] $1"
-}
-
-printfail() {
-  ui_print "[Error!] $1]"
+LOGI () {
+  ui_print "- $1"
 }
 
 debloat() {
@@ -81,40 +79,10 @@ debloat() {
   com.monotype.android.font.samsungone \
   flipboard.boxer.app \
 }
+LOGI "Debloating"
 pm uninstall --user 0 "$debloat" > /dev/null 2>&1
-ui_print " "
-ui_print "First of all, step 1 of Floha installation is done."
-ui_print "Now, we will proceed to step 2, which is critical for your device."
-sleep 1
-ui_print "I am backupping your stock kernel to /sdcard/floha/backup."
-ui_print "After a successful backup, we will proceed to install Floha Kernel+ which will improve performance."
-mkdir -p /sdcard/floha/backup
-su -c "dd if=/dev/block/bootdevice/by-name/boot of=/sdcard/floha/backup/stock_kernel.img bs=4096"
-if [ $? -eq 0 ]; then
-  ui_print "Stock kernel backup successful!"
-else
-  printfail "Stock kernel backup failed! Please check your storage and try again."
-  exit 1
-fi
-sleep 1
-ui_print "Installing Floha Kernel+..."
-su -c "dd if=/data/local/tmp/floha_kernel_plus.img of=/dev/block/bootdevice/by-name/boot bs=4096"
-if [ $? -eq 0 ]; then
-  ui_print "Floha Kernel+ installed successfully!"
-else
-  printfail "Floha Kernel+ installation failed! Please contact with author."
-  exit 1
-fi
-
-ui_print "If your device is stuck in a bootloop, reboot into recovery and restore the stock kernel."
-ui_print "To restore the stock kernel, use the following command in recovery:"
-ui_print "dd if=/sdcard/floha/backup/stock_kernel.img of=/dev/block/bootdevice/by-name/boot bs=4096"
-ui_print "After restoring the stock kernel, reboot your device and it should boot normally."
-ui_print " "
-ui_print " "
-
-ui_print "———————————————————————————————————————————————"
-ui_print "       Floha installation completed!"
-ui_print "      Reboot your device to see magic."
-ui_print "————————————————————————————————————————————————"
-ui_print "Make sure you don't remove the backup boot image. It is required for uninstallation."
+LOG "Removed app $debloat"
+ui_print ""
+LOGI "Installation completed."
+LOG "Reboot your device."
+LOG "Credits to ozyern for properties of S26 Ultra."
