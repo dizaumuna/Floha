@@ -1,6 +1,6 @@
 <img width="1340" height="528" alt="Floha" src="https://github.com/user-attachments/assets/813d0f16-ddd1-4ee5-a787-450b37451c71" />
 
-# ℹ️ What is Floha?
+# What is Floha?
 Floha is a Magisk Module. Re-born of Nexusify.
 
 It removes all useless Samsung apps that runs on background and eats your RAM or even CPU. You can't see them because they are all hidden apps.
@@ -9,7 +9,7 @@ The goal is making this project bigger and smoother.  If you have any issues, us
 
 The status of project can be found in below.
 
-# 📱 The features of Floha
+# The features of Floha
 - HDR10+ Support.
 - 4k@60fps Video Recording Support.
 - Smoother experience.
@@ -36,7 +36,7 @@ The status of project can be found in below.
 - Spoof device to S26 Ultra
 - Spoof One UI version to 8.0
 
-# ⚠️ Accountability
+# Accountability
 ```cpp
 #include <std_disclaimer.h>
 
@@ -52,8 +52,12 @@ The status of project can be found in below.
 */
 ```
 
+# Credits
+[topjohnwu](https://github.com/topjohnwu/Magisk) for Magisk.
+[ozyern](https://github.com/ozyern/) for build.prop
+Samsung for One UI.
 
-# ✅ Status of project
+# Status of project
 
 | Symbol | Meaning      |
 |:------:|:------------:|
